@@ -1,0 +1,155 @@
+/* body */
+body{
+    margin:0;
+    font-family: "Segoe UI", Arial;
+    background:#111b21;
+}
+
+/* main chat container */
+#chat{
+    width:400px;
+    height:100vh;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    background:#efeae2;
+}
+
+/* header */
+#header{
+    background:#075e54;
+    color:white;
+    padding:10px;
+    font-size:18px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* messages area with background image */
+#messages{
+    flex:1;
+    padding:10px;
+    overflow:auto;
+    background-image: url("EG.png"); /* background image URL */
+    background-size: cover;       /* cover full area */
+    background-position: center;  /* center align */
+    background-repeat: no-repeat; /* no repeat */
+}
+
+/* message container */
+.msg{
+    display:flex;
+    margin:5px 0;
+    align-items:flex-end;
+}
+
+/* sent message */
+.msg.me{
+    justify-content:flex-end;
+}
+
+/* received message */
+.msg.other{
+    justify-content:flex-start;
+}
+
+/* profile image */
+.profile{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    margin-right:5px;
+}
+
+/* message bubble */
+.bubble{
+    max-width:250px;
+    padding:8px 12px;
+    border-radius:8px;
+    font-size:14px;
+    position:relative;
+    box-shadow:0 1px 1px rgba(0,0,0,0.1);
+}
+
+/* sent bubble color + transparency */
+.msg.me .bubble{
+    background: rgba(220, 248, 198, 0.85); /* green with transparency */
+    border-top-right-radius:0;
+}
+
+/* received bubble color + transparency */
+.msg.other .bubble{
+    background: rgba(255, 255, 255, 0.85); /* white with transparency */
+    border-top-left-radius:0;
+}
+
+/* message image */
+.bubble img{
+    max-width:200px;
+    border-radius:6px;
+    margin-top:5px;
+}
+
+/* time */
+.time{
+    font-size:11px;
+    color:#667781;
+    text-align:right;
+    margin-top:2px;
+}
+
+/* edit delete buttons */
+.bubble button{
+    background:none;
+    border:none;
+    color:#667781;
+    font-size:11px;
+    cursor:pointer;
+    margin-right:5px;
+}
+
+.bubble button:hover{
+    color:black;
+}
+
+/* input area */
+#input-area{
+    display:flex;
+    padding:8px;
+    background:#f0f2f5;
+    align-items:center;
+}
+
+/* input box */
+#message{
+    flex:1;
+    padding:10px;
+    border-radius:20px;
+    border:none;
+    outline:none;
+    font-size:14px;
+}
+
+/* send button */
+#input-area button{
+    margin-left:5px;
+    padding:8px 15px;
+    border:none;
+    border-radius:50%;
+    background:#25d366;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* scrollbar */
+#messages::-webkit-scrollbar{
+    width:6px;
+}
+
+#messages::-webkit-scrollbar-thumb{
+    background:#ccc;
+    border-radius:3px;
+}

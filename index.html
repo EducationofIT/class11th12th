@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WhatsApp Clone</title>
+
+<!-- WhatsApp UI CSS -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- SETUP: Username + Chat ID -->
+<div id="setup" style="text-align:center; padding:20px;">
+
+    <h2>Join Chat</h2>
+
+    <input id="username" placeholder="Enter your name" style="padding:10px; width:200px; margin:5px;"><br>
+
+    <input id="chat-id" placeholder="Enter Chat ID" style="padding:10px; width:200px; margin:5px;"><br>
+
+    <button onclick="joinChat()" style="padding:10px 20px; margin-top:10px; cursor:pointer;">Join Chat</button>
+
+</div>
+
+<!-- MAIN CHAT -->
+<div id="chat" style="display:none;">
+
+    <!-- HEADER -->
+    <div id="header">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+        style="width:35px;height:35px;border-radius:50%;">
+        
+        <span id="chat-name">Chat</span>
+    </div>
+
+    <!-- MESSAGES AREA -->
+    <div id="messages"></div>
+
+    <!-- INPUT AREA -->
+    <div id="input-area">
+
+        <input 
+        type="text"
+        id="message"
+        placeholder="Type a message">
+
+        <input 
+        type="file"
+        id="imageInput"
+        accept="image/*"
+        style="display:none">
+
+        <button onclick="document.getElementById('imageInput').click()">
+        📎
+        </button>
+
+        <button onclick="sendMessage()">
+        ➤
+        </button>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script type="module" src="script.js"></script>
+
+<!-- ENTER KEY SUPPORT -->
+<script>
+document.getElementById("message")
+.addEventListener("keypress",function(e){
+    if(e.key==="Enter"){
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>
